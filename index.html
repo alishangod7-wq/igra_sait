@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Drift: тихая головоломка среди звёзд</title>
+<meta name="description" content="Lumen Drift: головоломка о свете, музыке и космосе. Описание, галерея, обновления, планы и скачивание.">
+<style>
+:root{
+  --bg:#080a1a; --bg2:#0e1230; --card:#121741; --text:#eef0ff; --muted:#9aa3d6; --line:#252c68;
+  --cyan:#5ef2ff; --violet:#a78bff; --pink:#ff7ad9; --on:#04121a;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:70px;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;}
+a{color:inherit;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+h1,h2,h3{margin:0;letter-spacing:-.01em;}
+
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:15px;}
+.logo b{color:var(--cyan);}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;}
+nav ul a{text-decoration:none;color:var(--muted);font-size:15px;}
+nav ul a:hover{color:var(--text);}
+@media(max-width:620px){nav ul li:nth-child(-n+2){display:none;} nav ul{gap:14px;}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:14px 26px;border-radius:14px;text-decoration:none;color:var(--on);
+  background:linear-gradient(90deg,var(--cyan),var(--violet));transition:transform .15s,box-shadow .15s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px -12px var(--cyan);}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);}
+.btn.ghost:hover{box-shadow:none;border-color:var(--cyan);}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;}
+
+.hero{position:relative;min-height:84vh;display:grid;align-items:center;overflow:hidden;}
+#stars{position:absolute;inset:0;width:100%;height:100%;}
+.hero::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 420px at 75% 30%,rgba(167,139,255,.28),transparent 70%),
+             radial-gradient(600px 400px at 10% 90%,rgba(94,242,255,.16),transparent 70%);}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:40px;}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);
+  font-size:13px;background:rgba(14,18,48,.7);margin-bottom:18px;}
+.hero h1{font-size:clamp(44px,12vw,104px);line-height:.95;font-weight:900;letter-spacing:.02em;}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:520px;margin:18px 0 28px;}
+.row{display:flex;gap:12px;flex-wrap:wrap;}
+
+section{padding:64px 0;}
+.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:12px;}
+.lead{color:var(--muted);max-width:620px;margin:0 0 30px;}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-4px);border-color:var(--violet);}
+.ic{font-size:30px;margin-bottom:8px;}
+.card h3{font-size:19px;margin-bottom:6px;} .card p{margin:0;color:var(--muted);font-size:15px;}
+
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.shot{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);}
+.shot svg{display:block;width:100%;height:auto;transition:transform .4s;}
+.shot:hover svg{transform:scale(1.05);}
+.shot div{overflow:hidden;}
+.shot figcaption{padding:12px 16px;font-size:14px;color:var(--muted);}
+
+.tabs{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:22px;}
+.tab{font:inherit;border:0;background:transparent;color:var(--muted);padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:600;}
+.tab[aria-selected="true"]{background:linear-gradient(90deg,var(--cyan),var(--violet));color:var(--on);}
+.panel[hidden]{display:none;}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line);display:grid;gap:18px;}
+.tl li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;}
+.tl li::before{content:"";position:absolute;left:-30px;top:22px;width:12px;height:12px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 0 4px var(--bg);}
+.tl.plan li::before{background:var(--violet);}
+.tl b{display:block;margin-bottom:2px;} .tl span{color:var(--muted);font-size:15px;}
+
+.dl{background:linear-gradient(135deg,rgba(94,242,255,.12),rgba(167,139,255,.16));
+  border:1px solid var(--line);border-radius:26px;padding:42px 26px;text-align:center;}
+.dl p{color:var(--muted);max-width:480px;margin:0 auto 22px;}
+.dl .row{justify-content:center;}
+.contact{display:flex;gap:14px;flex-wrap:wrap;}
+footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);
+  background:var(--card);border:1px solid var(--cyan);color:var(--text);padding:12px 18px;border-radius:14px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:90vw;text-align:center;font-size:14px;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Меню">
+  <a class="logo" href="#top">LUMEN<b>DRIFT</b></a>
+  <ul>
+    <li><a href="#about">Об игре</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#news">Обновления</a></li>
+    <li><a href="#download">Скачать</a></li>
+  </ul>
+</nav></div></header>
+
+<main id="top">
+<div class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag">Головоломка · Инди · Для телефона и ПК</span>
+    <h1>LUMEN<br><span>DRIFT</span></h1>
+    <p>Тихая головоломка о свете среди звёзд. Направляйте лучи, будите далёкие планеты и слушайте музыку, которую вы создаёте сами.</p>
+    <div class="row">
+      <a class="btn" href="#download">Скачать игру</a>
+      <a class="btn ghost" href="#gallery">Смотреть скриншоты</a>
+    </div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow">Об игре</div>
+  <h2>Спокойно, красиво, умно</h2>
+  <p class="lead">Вы управляете маленьким кораблём-проводником. Ваша задача: собрать луч света и провести его через созвездия.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">✨</div><h3>120 уровней</h3><p>От простых лучей до сложных созвездий с зеркалами и призмами.</p></div>
+    <div class="card"><div class="ic">🎧</div><h3>Живая музыка</h3><p>Каждое решение добавляет ноту. Вы пишете мелодию, сами того не замечая.</p></div>
+    <div class="card"><div class="ic">🌌</div><h3>Без спешки</h3><p>Нет таймеров и штрафов. Играйте в своём темпе.</p></div>
+    <div class="card"><div class="ic">📱</div><h3>Везде удобно</h3><p>Управление под палец на телефоне и под мышь на компьютере.</p></div>
+  </div>
+</div></section>
+
+<section id="gallery" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">Галерея</div>
+  <h2>Скриншоты и концепт-арт</h2>
+  <p class="lead">Здесь будут кадры из игры и трейлер.</p>
+  <div class="gal">
+    <figure class="shot"><div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Планета с кольцом"><defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f5e"/><stop offset="1" stop-color="#0a0c28"/></linearGradient>
+        <radialGradient id="p1"><stop offset="0" stop-color="#ff9ae6"/><stop offset="1" stop-color="#7a4bd6"/></radialGradient></defs>
+        <rect width="400" height="250" fill="url(#g1)"/>
+        <g fill="#fff" opacity=".8"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="190" r="1.2"/><circle cx="330" cy="50" r="1.6"/><circle cx="360" cy="200" r="1.2"/><circle cx="210" cy="30" r="1"/></g>
+        <circle cx="200" cy="125" r="62" fill="url(#p1)"/>
+        <ellipse cx="200" cy="130" rx="118" ry="22" fill="none" stroke="#5ef2ff" stroke-width="3" opacity=".8"/></svg></div>
+      <figcaption>Планета-маяк</figcaption></figure>
+    <figure class="shot"><div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Луч света через призму"><defs>
+        <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a0c28"/><stop offset="1" stop-color="#1d1450"/></linearGradient></defs>
+        <rect width="400" height="250" fill="url(#g2)"/>
+        <path d="M0 125 L160 125" stroke="#fff" stroke-width="4"/>
+        <polygon points="160,70 160,180 240,125" fill="rgba(94,242,255,.25)" stroke="#5ef2ff" stroke-width="2"/>
+        <path d="M240 125 L400 70" stroke="#ff7ad9" stroke-width="4"/><path d="M240 125 L400 125" stroke="#a78bff" stroke-width="4"/><path d="M240 125 L400 180" stroke="#5ef2ff" stroke-width="4"/></svg></div>
+      <figcaption>Уровень «Призма»</figcaption></figure>
+    <figure class="shot"><div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Туманность"><defs>
+        <radialGradient id="n1" cx=".3" cy=".4"><stop offset="0" stop-color="#5ef2ff" stop-opacity=".7"/><stop offset="1" stop-color="#5ef2ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="n2" cx=".7" cy=".6"><stop offset="0" stop-color="#ff7ad9" stop-opacity=".7"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="250" fill="#080a1a"/><rect width="400" height="250" fill="url(#n1)"/><rect width="400" height="250" fill="url(#n2)"/>
+        <g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="300" cy="90" r="1.4"/><circle cx="220" cy="200" r="1.8"/><circle cx="60" cy="190" r="1.2"/></g></svg></div>
+      <figcaption>Туманность Эхо</figcaption></figure>
+    <figure class="shot"><div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Корабль-проводник"><rect width="400" height="250" fill="#0b0e2c"/>
+        <g fill="#fff" opacity=".7"><circle cx="50" cy="50" r="1.3"/><circle cx="350" cy="60" r="1.5"/><circle cx="310" cy="210" r="1.2"/></g>
+        <polygon points="200,80 232,170 200,152 168,170" fill="#a78bff"/>
+        <polygon points="200,100 216,150 200,140 184,150" fill="#5ef2ff"/>
+        <circle cx="200" cy="190" r="14" fill="#ff7ad9" opacity=".7"/></svg></div>
+      <figcaption>Корабль-проводник</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <div class="eyebrow">Обновления</div>
+  <h2>Что нового и что дальше</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Обновления</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Планы</button>
+  </div>
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <ul class="tl">
+      <li><b>Версия 0.3: призмы и новые уровни</b><span>Добавлено 30 уровней, призмы и обновлённое управление на телефоне.</span></li>
+      <li><b>Версия 0.2: музыка</b><span>Появилась динамическая музыка: ноты зависят от ваших решений.</span></li>
+      <li><b>Версия 0.1: первый запуск</b><span>Базовые механики и 40 уровней.</span></li>
+    </ul>
+  </div>
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <ul class="tl plan">
+      <li><b>Редактор уровней</b><span>Создавайте свои созвездия и делитесь ими с друзьями.</span></li>
+      <li><b>Ежедневное созвездие</b><span>Одна новая задача каждый день.</span></li>
+      <li><b>Релиз на ПК и телефонах</b><span>Полная версия со 120 уровнями и новым саундтреком.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="download" style="padding-top:0"><div class="wrap">
+  <div class="dl">
+    <div class="eyebrow">Скачать</div>
+    <h2>Начните путешествие</h2>
+    <p>Выберите свою платформу. Игра бесплатна для пробы.</p>
+    <div class="row">
+      <a class="btn" href="#download" data-soon>Windows</a>
+      <a class="btn" href="#download" data-soon>Android</a>
+      <a class="btn ghost" href="#download" data-soon>iOS</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="contacts" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Сообщество</div>
+  <h2>Связь с разработчиком</h2>
+  <p class="lead">Вопросы, идеи и отчёты об ошибках присылайте в Telegram.</p>
+  <div class="contact"><a class="btn" href="https://t.me/SiltyAcorn" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+</main>
+
+<footer>Lumen Drift · демонстрационный сайт</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// звёздное небо
+const cv = document.getElementById("stars"), cx = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, stars = [];
+function init(){
+  const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  stars = Array.from({length: Math.round(W * H / 5200)}, () => ({x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.4 + .3, s: Math.random() * .25 + .05, p: Math.random() * 6}));
+}
+function draw(t){
+  cx.clearRect(0, 0, W, H);
+  for (const s of stars){
+    if (!still){ s.y += s.s; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+    cx.globalAlpha = .45 + .45 * Math.sin(t / 700 + s.p);
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+init(); requestAnimationFrame(draw);
+addEventListener("resize", () => { init(); if (still) draw(0); });
+
+// вкладки
+const tabs = [...document.querySelectorAll(".tab")];
+tabs.forEach((t) => t.addEventListener("click", () => {
+  tabs.forEach((x) => {
+    const on = x === t; x.setAttribute("aria-selected", on);
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+}));
+
+// кнопки скачивания (в демо ссылки нет)
+const toast = document.getElementById("toast"); let tm;
+document.querySelectorAll("[data-soon]").forEach((b) => b.addEventListener("click", (e) => {
+  e.preventDefault();
+  toast.textContent = "Это демо-сайт: здесь будет ссылка на скачивание игры.";
+  toast.classList.add("show"); clearTimeout(tm); tm = setTimeout(() => toast.classList.remove("show"), 3200);
+}));
+</script>
+</body>
+</html>
